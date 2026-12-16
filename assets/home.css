@@ -1,0 +1,80 @@
+/* 첫 화면 — 잉크 반점이 흩뿌려진 흰 종이 · 흑백 선화 · 손글씨 한 줄 */
+:root{
+  --paper:#faf9f6; --ink:#141414; --mute:#7a7a76; --line:#141414; --soft:#ecebe6;
+  --sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;
+  --title:"Josefin Sans","Pretendard Variable",sans-serif;
+  --en:"DM Serif Display","Times New Roman",serif;   /* 영어 제목 */
+  --ease:cubic-bezier(.22,.7,.2,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:var(--paper)}
+body{color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;word-break:keep-all;min-height:100vh;
+  /* 종이 위 잉크 반점 (assets/speckle.svg — 성긴 점과 티끌) */
+  background:url("speckle.svg") 0 0/420px 420px,url("speckle.svg") 210px 140px/300px 300px,
+    var(--paper)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.art .ink{stroke-dashoffset:0}}
+
+/* 포스터처럼 양옆에 가는 세로선 */
+.sheet{position:relative;max-width:520px;margin:0 auto;padding:clamp(56px,10vh,96px) 28px 40px;min-height:100vh;display:flex;flex-direction:column}
+.sheet::before,.sheet::after{content:"";position:absolute;top:220px;height:150px;width:1px;background:var(--ink);opacity:.8}
+.sheet::before{left:6px}.sheet::after{right:6px}
+
+/* 제목 — 넓은 자간의 얇은 대문자 */
+.who{text-align:center}
+.who h1{line-height:1.2;font-size:clamp(30px,8vw,42px);white-space:nowrap}
+.who .en{font-family:var(--en);font-weight:400;letter-spacing:0;font-size:1.1em}
+.who .ko{font-family:var(--sans);font-weight:600;letter-spacing:-.04em;margin-left:.08em}
+.since{margin-top:10px;font-size:14px;letter-spacing:.04em}
+
+/* 선화 */
+.art{margin:26px auto 0;width:min(100%,330px);color:var(--ink)}
+.art svg{display:block;width:100%;height:auto}
+.art .ink{stroke-width:1.5;stroke-dasharray:420;stroke-dashoffset:420;animation:write 2.4s .4s var(--ease) forwards}
+@keyframes write{to{stroke-dashoffset:0}}
+
+/* 손글씨 한 줄 */
+.script{margin-top:10px;text-align:center;font-family:var(--sans);font-weight:400;font-size:clamp(16px,4.2vw,18px);letter-spacing:-.01em;line-height:1.6}   /* 짧은 글들 · 독서 결산과 같은 Pretendard */
+
+/* 링크 — 가는 선과 흰 종이 */
+.links{display:grid;gap:12px;margin-top:40px}
+.row{display:flex;align-items:center;gap:16px;width:100%;min-height:72px;padding:14px 18px;background:rgba(255,255,255,.75);
+  border:1px solid var(--line);transition:background .25s var(--ease),color .25s var(--ease)}
+a.row:hover,button.row:hover{background:var(--ink);color:var(--paper)}
+a.row:hover small,button.row:hover small{color:#c9c9c4}
+.row:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.row .n{font-family:var(--title);font-size:13px;letter-spacing:.1em;width:22px;flex:none}
+.row .t{flex:1}
+.row b{display:block;font-weight:600;font-size:17px;letter-spacing:-.01em}
+.row small{display:block;margin-top:1px;font-size:13px;color:var(--mute);transition:color .25s}
+.row small em{font-style:normal;font-weight:600;color:inherit}
+.row .go{flex:none;font-family:var(--title);font-size:22px;line-height:1;transition:transform .3s var(--ease)}
+a.row:hover .go{transform:translateX(4px)}
+button.row[aria-expanded=true]{background:var(--ink);color:var(--paper)}
+button.row[aria-expanded=true] small{color:#c9c9c4}
+button.row[aria-expanded=true] .go{transform:rotate(45deg)}
+
+.row.off{border-style:dashed;border-color:#9a9a95;background:transparent;color:#4a4a46}
+.tag{flex:none;font-size:12px;padding:3px 10px;border:1px solid #9a9a95;border-radius:99px;color:var(--mute)}
+.sub{list-style:none;margin:8px 0 0 34px}
+.row.mini{min-height:58px;padding:10px 16px}
+.row.mini b{font-size:15px}
+
+/* 짧은 글들 목록 */
+.drawer{border:1px solid var(--line);border-top:0;background:rgba(255,255,255,.85);padding:4px 10px 10px;animation:open .35s var(--ease)}
+@keyframes open{from{opacity:0;transform:translateY(-4px)}}
+.titles{list-style:none;counter-reset:n}
+.titles li{counter-increment:n;border-bottom:1px solid var(--soft)}
+.titles a{display:flex;align-items:baseline;gap:10px;padding:10px 6px;transition:background .2s}
+.titles a::before{content:counter(n,decimal-leading-zero);font-family:var(--title);font-size:12px;color:var(--mute);flex:none;width:20px}
+.titles a:hover,.titles a:focus-visible{background:var(--soft);outline:none}
+.titles b{font-weight:500;font-size:15px}
+.titles span{margin-left:auto;font-size:12px;color:var(--mute);white-space:nowrap;padding-left:8px}
+.all{display:block;text-align:right;font-size:13px;font-weight:600;padding:10px 6px 2px}
+.all:hover{text-decoration:underline}
+
+.foot{margin-top:auto;padding-top:56px;text-align:center;font-family:var(--title);font-size:12px;letter-spacing:.12em;color:var(--mute)}
+
+@media (max-width:420px){.titles span{display:none}.sheet::before,.sheet::after{display:none}}

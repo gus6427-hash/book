@@ -1,0 +1,10 @@
+/* 문장 — 한 줄에 하나씩, 크게 */
+.lines{max-width:900px;border-top:1px solid var(--line)}
+.line{display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 20px;width:100%;text-align:left;padding:30px 8px 26px;border-bottom:1px solid var(--line);
+  transition:background .25s,padding .3s var(--ease)}
+.line:hover,.line:focus-visible{background:rgba(255,255,255,.7);padding-left:16px;outline:none}
+.line .ln{grid-row:span 2;font-family:var(--title);font-size:13px;letter-spacing:.1em;color:var(--c);padding-top:8px}
+.line q{display:block;font-family:var(--serif);font-size:clamp(18px,2.2vw,22px);line-height:1.75;letter-spacing:-.01em;quotes:"“" "”"}
+.line .src{display:block;margin-top:12px;font-size:13px;color:var(--mute)}
+.line .src b{color:var(--ink);font-weight:600}
+@media (max-width:520px){.line{grid-template-columns:30px minmax(0,1fr);gap:0 12px}}

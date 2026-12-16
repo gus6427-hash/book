@@ -1,0 +1,23 @@
+/* 공통: 표지 · 책등 그림 (여러 섹션에서 같이 씀) */
+.cover{width:100%;height:100%;position:relative;display:flex;flex-direction:column;justify-content:space-between;
+  padding:9% 9% 8%;color:var(--c-ink);background:var(--c-bg)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover .c-no{font-size:10px;letter-spacing:.1em}
+.cover .c-title{font-weight:700;letter-spacing:-.04em;line-height:1.08;word-break:keep-all}
+.cover .c-mark{width:34%;aspect-ratio:1;border-radius:50%;background:var(--c-acc);margin:auto 0 10% auto;opacity:.95}
+.cover .c-author{font-size:10px;letter-spacing:.02em;opacity:.85}
+.cover.has-img > :not(img){display:none}
+
+.spine-art{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:12px 0 10px;background:var(--c-bg);color:var(--c-ink);overflow:hidden}
+/* 둥근 책등처럼 보이게: 양끝 어둡게, 가운데 살짝 밝게 */
+.spine-art::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.22) 0,rgba(0,0,0,.04) 18%,rgba(255,255,255,.12) 45%,rgba(0,0,0,.03) 75%,rgba(0,0,0,.2) 100%)}
+.spine-art.photo{background-size:100% 100%;background-repeat:no-repeat;padding:0}
+.spine-art.photo::after{background:linear-gradient(90deg,rgba(0,0,0,.18) 0,transparent 20%,rgba(255,255,255,.06) 50%,transparent 80%,rgba(0,0,0,.16) 100%)}
+.spine-art .s-band{width:100%;height:5px;background:var(--c-acc);opacity:.9;flex:none}
+.spine-art .s-title{writing-mode:vertical-rl;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;max-height:66%;font-size:11px;line-height:1;margin-top:6px}
+.spine-art .s-author{writing-mode:vertical-rl;font-size:8px;opacity:.75;white-space:nowrap;max-height:16%;overflow:hidden;margin-top:auto;margin-bottom:6px}
+.spine-art .s-mark{width:55%;aspect-ratio:1;border-radius:2px;background:var(--c-acc);opacity:.85;flex:none}
+.pages{background:repeating-linear-gradient(90deg,#f4f1e8 0 1px,#e6e2d6 1px 2px)}
