@@ -20,6 +20,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:18px 0 22px}
 .lede{margin-top:22px;font-size:16px;white-space:nowrap}
 @media (max-width:900px){.lede{white-space:normal}}
+/* 카뮈의 말 — 첫장처럼 가는 세로선과 작은 출처 */
+.quote{margin-top:26px;padding-left:16px;border-left:1px solid var(--ink);font-size:17px;line-height:1.7;letter-spacing:-.01em}
+.quote cite{display:block;margin-top:8px;font-style:normal;font-size:12px;letter-spacing:.02em;color:var(--mute)}
+.quote cite span{display:block;margin-top:2px;font-family:var(--title);letter-spacing:.04em}
+.quote + .lede{margin-top:20px}
 
 .sec{padding-top:96px}
 .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-top:1px solid var(--ink);padding-top:14px;margin-bottom:28px}

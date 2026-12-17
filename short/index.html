@@ -21,12 +21,12 @@
 <body>
 
 <header class="top">
-  <a class="home" href="../index.html" aria-label="첫장으로">← 첫장</a>
+  <a class="home" href="../index.html" aria-label="기록장으로">← 기록장</a>
   <a class="logo" href="#top">Short Notes</a>
   <nav aria-label="섹션 이동">
     <a href="#shelf" data-nav="shelf">서가</a>
     <a href="#kinds" data-nav="kinds">분류</a>
-    <a href="#lines" data-nav="lines">문장</a>
+    <a href="#lines" data-nav="lines">문장들</a>
     <a href="#list" data-nav="list">목록</a>
   </nav>
   <span class="count">NOTES [<b id="noteCount">00</b>]</span>
@@ -35,6 +35,10 @@
 <main id="top">
   <section class="intro wrap">
     <h1>짧은 글들</h1>
+    <blockquote class="quote" lang="ko">
+      <p>글을 쓴다는 것은 하나의 영예였다. 그 행위는 책임을 지우기 때문이다.</p>
+      <cite>알베르 카뮈 · 노벨문학상 수상 연설, 1957 <span>(Écrire était un honneur, parce que cet acte obligeait.)</span></cite>
+    </blockquote>
     <p class="lede">책을 덮고 난 뒤 남겨 둔 생각들. 마음에 남은 문장을 옮겨 적고, 그 옆에 몇 줄의 생각을 덧붙였습니다.</p>
   </section>
 
@@ -53,8 +57,9 @@
 
   <!-- 문장 -->
   <section id="lines" class="wrap sec">
-    <div class="sec-head"><h2>문장</h2><p>오래 남은 문장 열 개</p></div>
+    <div class="sec-head"><h2>문장들</h2><p>책마다 남은 한 문장 · 스물다섯</p></div>
     <div class="lines" id="lineList"></div>
+    <div class="lines-pager" id="linePager"></div>
   </section>
 
   <!-- 목록 -->
@@ -65,7 +70,7 @@
 </main>
 
 <footer class="wrap foot">
-  <a href="../index.html">← 첫장</a>
+  <a href="../index.html">← 기록장</a>
   <span>블로그 서평을 맞춤법과 문장을 다듬어 옮겼습니다</span>
   <a href="#top">맨 위로 ↑</a>
 </footer>
@@ -78,13 +83,13 @@
     <header class="p-head">
       <div class="p-cover" id="pCover"></div>
       <div>
-        <p class="p-no" id="pNo"></p>
         <h2 id="pTitle"></h2>
         <p class="p-author" id="pAuthor"></p>
         <p class="p-meta" id="pMeta"></p>
       </div>
     </header>
     <div class="p-body" id="pBody"></div>
+    <div class="p-pager" id="pPager"><button id="pgPrev">← 이전</button><span id="pgNo"></span><button id="pgNext">다음 →</button></div>
     <nav class="p-nav"><button id="pPrev"></button><button id="pNext"></button></nav>
   </article>
 </aside>

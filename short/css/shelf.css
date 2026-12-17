@@ -1,17 +1,17 @@
-/* 서가 — 분류 칩 + 표지 격자 */
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+/* 서가 — 분류 칩 + 표지 한 줄 (가로로 밀어 넘김) */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
 .chips button{padding:7px 14px;border:1px solid var(--line);border-radius:99px;font-size:13px;background:rgba(255,255,255,.6);transition:all .2s}
 .chips button:hover{border-color:var(--ink)}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .chips i{font-style:normal;font-size:11px;opacity:.6;margin-left:4px}
-.covers{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:36px 26px}
-.covers li{transition:opacity .3s,transform .3s var(--ease)}
-.covers li.hide{display:none}
+
+.covers{list-style:none;display:flex;gap:26px;overflow-x:auto;padding:10px 2px 18px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--ink) transparent}
+.covers li{flex:0 0 150px;scroll-snap-align:start}
 .covers button{display:block;width:100%;text-align:left}
 .covers .cover{font-size:15px;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
 .covers button:hover .cover,.covers button:focus-visible .cover{transform:translateY(-6px) rotate(-1deg);box-shadow:4px 16px 26px rgba(20,20,20,.22)}
 .covers button:focus-visible{outline:none}
-.covers .cap{margin-top:12px}
+.covers .cap{margin-top:12px;display:block}
 .covers .cap b{display:block;font-weight:600;font-size:14px;line-height:1.35}
 .covers .cap span{display:block;margin-top:2px;font-size:12px;color:var(--mute)}
-@media (max-width:520px){.covers{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}.covers .cover{font-size:13px}}
+@media (max-width:520px){.covers li{flex-basis:128px}.covers .cover{font-size:13px}}
