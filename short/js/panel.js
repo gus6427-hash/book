@@ -32,7 +32,7 @@
   function close(silent) {
     document.body.classList.remove('open');
     $('panel').setAttribute('aria-hidden', 'true');
-    document.title = '짧은 글들 — Truth의 기록장';
+    document.title = '짧은 글들 — 첫장';
     if (!silent && /^#n\d+$/.test(location.hash)) history.pushState('', '', location.pathname + (last || ''));
   }
   const route = () => {
