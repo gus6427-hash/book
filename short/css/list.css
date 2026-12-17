@@ -1,11 +1,32 @@
-/* 목록 */
+/* 목록 — 왼쪽 원형 그래프, 오른쪽 10개씩 목록 */
+.list-wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;align-items:start}
+.donut{position:sticky;top:88px}
+.donut svg{display:block;width:100%;height:auto}
+.donut .arc{cursor:pointer;transition:opacity .3s,stroke-width .3s var(--ease)}
+.donut .arc:hover{stroke-width:30}
+.donut .arc.dim{opacity:.18}
+.donut text{font-family:var(--sans);text-anchor:middle}   /* 가운데 숫자도 본문과 같은 글꼴 */
+.donut .dn{font-size:32px;font-weight:600;letter-spacing:-.02em;fill:var(--ink)}
+.donut .un{font-size:14px;font-weight:400;fill:var(--mute)}   /* 권 — 숫자 바로 옆, 같은 밑줄선 */
+.donut .dl{font-size:12px;font-weight:400;fill:var(--mute);dominant-baseline:central}
+.legend{list-style:none;margin-top:18px;border-top:1px solid var(--ink)}
+.legend li{border-bottom:1px solid var(--line)}
+.legend button{display:grid;grid-template-columns:10px minmax(0,1fr) auto 38px;gap:8px;align-items:baseline;width:100%;padding:9px 2px;font-size:13px;text-align:left;transition:background .2s}
+.legend button:hover,.legend button[aria-pressed=true]{background:rgba(255,255,255,.75)}
+.legend button[aria-pressed=true] span{font-weight:600}
+.legend i{width:8px;height:8px;border-radius:50%;background:var(--c);align-self:center}
+.legend b{font-family:var(--title);font-weight:400}
+.legend em{font-style:normal;font-size:11px;color:var(--mute);text-align:right}
+
 .rows{list-style:none;border-top:1px solid var(--ink)}
 .rows li{border-bottom:1px solid var(--line)}
-.rows button{display:grid;grid-template-columns:40px minmax(0,1fr) 200px 110px;gap:14px;align-items:baseline;width:100%;text-align:left;padding:14px 6px;transition:background .2s,padding .25s var(--ease)}
+.rows button{display:grid;grid-template-columns:40px minmax(0,1fr) 180px 100px;gap:14px;align-items:baseline;width:100%;text-align:left;padding:14px 6px;transition:background .2s,padding .25s var(--ease)}
 .rows button:hover,.rows button:focus-visible{background:rgba(255,255,255,.75);padding-left:12px;outline:none}
 .rows .no{font-family:var(--title);font-size:12px;color:var(--mute)}
 .rows b{font-weight:600;font-size:15px}
 .rows .au{font-size:13px;color:var(--mute)}
 .rows .kd{font-size:12px;display:flex;align-items:center;gap:6px}
 .rows .kd::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+@media (max-width:860px){.list-wrap{grid-template-columns:1fr;gap:28px}.donut{position:static;display:grid;grid-template-columns:160px minmax(0,1fr);gap:20px;align-items:center}.legend{margin-top:0}}
 @media (max-width:760px){.rows button{grid-template-columns:30px minmax(0,1fr)}.rows .au{grid-column:2;margin-top:-8px}.rows .kd{display:none}}
+@media (max-width:480px){.donut{grid-template-columns:1fr}.donut svg{max-width:200px;margin:0 auto}}

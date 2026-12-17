@@ -1,9 +1,10 @@
-/* 섹션 3 · months — 열두 달 선반 */
-.mrow{display:grid;grid-template-columns:200px 1fr;gap:24px;border-bottom:1px solid var(--line);padding:22px 0 0}
-.mlabel{display:flex;flex-direction:column;gap:4px;padding-bottom:18px}
+/* 섹션 3 · months — 열두 달 선반 (달을 묶어 한 줄에) */
+.mgroup{display:flex;flex-wrap:wrap;gap:0 36px;border-bottom:1px solid var(--line);padding:22px 0 0}
+.mcell{min-width:210px;display:flex;flex-direction:column}
+.mlabel{display:flex;align-items:baseline;gap:10px;padding-bottom:14px}
 .mlabel .mn{font-size:30px;font-weight:600;letter-spacing:-.05em;line-height:1;display:flex;align-items:center;gap:10px}
-.mlabel .me{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
-.mlabel .mc{font-size:12px;margin-top:auto}
+.mlabel .me{font-size:11px;letter-spacing:.06em;color:var(--mute)}
+.mlabel .mc{font-size:12px;margin-left:auto}
 
 .mshelf{display:flex;align-items:flex-end;gap:2px;min-height:276px;overflow-x:auto;scrollbar-width:none;
   border-bottom:2px solid var(--ink);margin-bottom:-1px}
@@ -14,17 +15,13 @@
   background:var(--ink);color:var(--paper);padding:4px 8px;opacity:0;pointer-events:none;transition:opacity .25s}
 .mspine:hover .tip{opacity:1}
 
-.mpick{margin-left:auto;flex:0 0 min(300px,32%);text-align:left;align-self:stretch;display:flex;flex-direction:column;
-  justify-content:flex-end;gap:6px;padding:0 0 18px 28px;border-left:1px solid var(--line)}
+.mpick{text-align:left;display:flex;flex-direction:column;gap:6px;padding:16px 0 22px}
 .mpick .pk-k{font-size:12px;font-weight:600;color:var(--mute)}
-.mpick .pk-t{font-size:17px;font-weight:600;letter-spacing:-.03em;word-break:keep-all;line-height:1.3}
+.mpick .pk-t{font-size:16px;font-weight:600;letter-spacing:-.03em;word-break:keep-all;line-height:1.3}
 .mpick .pk-n{font-family:var(--serif);font-size:13px;line-height:1.65;word-break:keep-all;color:#333}
 .mpick .pk-s{font-size:11px;color:var(--mute);letter-spacing:.04em}
 .mpick:hover .pk-t{text-decoration:underline;text-underline-offset:3px}
 
-@media (max-width:860px){
-  .mrow{grid-template-columns:1fr;gap:6px}
-  .mlabel{flex-direction:row;align-items:baseline;gap:12px;padding-bottom:4px}
-  .mlabel .mc{margin:0 0 0 auto}
-  .mpick{display:none}
+@media (max-width:640px){
+  .mcell{flex-basis:100%!important}
 }

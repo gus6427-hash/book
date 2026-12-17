@@ -13,4 +13,10 @@ table.index{width:100%;border-collapse:collapse;font-size:13px}
 .index .t{font-weight:500;word-break:keep-all}
 .index .r{letter-spacing:.08em;font-size:11px;white-space:nowrap}
 
+.ipager{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}
+.ipager button{padding:9px 20px;border:1px solid var(--ink);border-radius:99px;font-size:13px;font-weight:600;transition:background .2s,color .2s}
+.ipager button:hover:not(:disabled){background:var(--ink);color:var(--paper)}
+.ipager button:disabled{opacity:.25;cursor:default}
+.ipager span{font-size:13px;color:var(--mute);letter-spacing:.08em}
+
 @media (max-width:860px){ .hide-s{display:none} }

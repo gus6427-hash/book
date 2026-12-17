@@ -3,7 +3,7 @@
 :root{
   --paper:#faf9f6; --ink:#141414; --mute:#7a7a76; --line:#dcdbd5; --soft:#efeee9;
   --sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;
-  --serif:"Noto Serif KR",serif; --title:"Josefin Sans","Pretendard Variable",sans-serif;
+  --serif:"Noto Serif KR",serif; --title:var(--sans);   /* 숫자·영문 라벨도 본문과 같은 Pretendard */
   --ease:cubic-bezier(.22,.7,.2,1);
   --pad:clamp(20px,4vw,56px);
   color-scheme:light;
@@ -20,8 +20,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* intro */
 .intro{padding-top:120px;padding-bottom:40px}
-.intro h1{font-size:clamp(56px,11vw,168px);font-weight:600;line-height:.9;letter-spacing:-.055em;
+.intro h1{font-size:clamp(34px,9vw,140px);font-weight:600;line-height:.95;letter-spacing:-.055em;white-space:nowrap;   /* 한 줄 */
   border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:18px 0 22px}
+/* 톨스토이의 말 — 짧은 글들의 카뮈 인용과 같은 모양 */
+.quote{margin-top:26px;padding-left:16px;border-left:1px solid var(--ink);font-size:17px;line-height:1.7;letter-spacing:-.01em}
+.quote cite{display:block;margin-top:8px;font-style:normal;font-size:12px;letter-spacing:.02em;color:var(--mute)}
+.quote cite span{display:block;margin-top:2px;letter-spacing:.04em}
+.quote + .lede{margin-top:20px}
 .lede{margin-top:22px;font-size:15px;white-space:nowrap}
 .hint{margin-top:48px;display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:var(--ink);
   padding:10px 18px;border:1px solid var(--ink);border-radius:99px}

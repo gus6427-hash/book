@@ -1,5 +1,5 @@
 /* 섹션 4 · taste — 장르 · 작가 · 별점 */
-.taste{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:48px}
+.taste{display:grid;grid-template-columns:1.3fr 1fr;gap:48px}
 .t-col h4{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:500;margin-bottom:16px}
 
 .genre-bar{display:flex;height:56px;gap:2px;margin-bottom:18px}
@@ -13,13 +13,5 @@
 .author-list li{counter-increment:a}
 .author-list li span::before{content:counter(a,decimal-leading-zero);color:var(--mute);font-size:11px;margin-right:12px}
 
-.rrow{display:grid;grid-template-columns:44px 1fr 28px;align-items:center;gap:12px;border-top:1px solid var(--line);padding:12px 0}
-.rrow .stars{font-size:11px;letter-spacing:.1em}
-.rrow b{font-weight:500;text-align:right}
-.dots{display:flex;flex-wrap:wrap;gap:4px}
-.dots i{width:9px;height:9px;border-radius:50%;background:var(--ink);opacity:0;transform:scale(.4);transition:all .5s var(--ease)}
-.in .dots i{opacity:1;transform:none}
-.avg{margin-top:24px;font-size:12px;color:var(--mute)}
-.avg strong{display:block;font-size:56px;color:var(--ink);font-weight:600;letter-spacing:-.05em;line-height:1}
 
 @media (max-width:860px){ .taste{grid-template-columns:1fr;gap:40px} }
