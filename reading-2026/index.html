@@ -25,7 +25,7 @@
 <body>
 
 <header class="top">
-  <a class="home" href="../index.html" aria-label="기록장 첫 화면으로">← 기록장</a>
+  <a class="home" href="../index.html" aria-label="기록장으로">← 기록장</a>
   <a class="logo" href="#top">Reading achievement</a>
   <nav aria-label="섹션 이동">
     <a href="#shelf" data-nav="shelf">서가</a>
@@ -40,9 +40,12 @@
 
 <main id="top">
   <section class="intro wrap">
-    <h1>2026<br>독서결산</h1>
+    <h1>2026 독서결산</h1>
+    <blockquote class="quote" lang="ko">
+      <p>세상에서 가장 지혜로운 사람들과 날마다 만나 교감하는 일보다 더 값진 것이 무엇이겠는가?</p>
+      <cite>레프 톨스토이 · 『독서의 고리』 머리글 <span>(Круг чтения · Что может быть драгоценнее, как ежедневно входить в общение с мудрейшими людьми мира?)</span></cite>
+    </blockquote>
     <p class="lede">한 해 동안 읽고, 덮고, 적어 둔 책들의 기록. 1월 1일 『사람은 무엇으로 사는가』에서 시작해 12월의 『트렌드 2027』까지, 완독한 순서대로 꽂아 두었습니다.</p>
-    <p class="hint"><b>← →</b> 화살표 · 드래그 · 책등 클릭으로 책장을 넘겨 보세요 <i>↓</i></p>
   </section>
 
   <!-- 1. 스크롤 책장 -->
@@ -73,13 +76,13 @@
 
   <!-- 3. 열두 달 -->
   <section id="months" class="wrap block">
-    <div class="sec-head"><h3>열두 달의 서가</h3><p>달마다 꽂힌 책, 실제 책등 그대로.</p></div>
+    <div class="sec-head"><h3>열두 달의 서가</h3></div>
     <div id="monthRows"></div>
   </section>
 
   <!-- 4. 취향 -->
   <section id="taste" class="wrap block">
-    <div class="sec-head"><h3>나의 취향</h3><p>장르, 작가, 그리고 별점</p></div>
+    <div class="sec-head"><h3>나의 취향</h3><p>장르, 그리고 작가</p></div>
     <div class="taste">
       <div class="t-col">
         <h4>Genre</h4>
@@ -90,29 +93,26 @@
         <h4>Authors</h4>
         <ol class="author-list" id="authorList"></ol>
       </div>
-      <div class="t-col">
-        <h4>Rating</h4>
-        <div id="ratingDots"></div>
-      </div>
     </div>
   </section>
 
   <!-- 5. 별 다섯 서가 -->
   <section id="favourites" class="block fav">
     <div class="wrap">
-      <div class="sec-head"><h3>올해의 책</h3><p>별 다섯 개를 준 책들, 표지가 보이게.</p></div>
+      <div class="sec-head"><h3>올해의 책</h3></div>
       <div class="fav-shelves" id="favShelves"></div>
     </div>
   </section>
 
   <!-- 6. 목록 -->
   <section id="index" class="wrap block">
-    <div class="sec-head"><h3>전체 목록</h3><p>완독한 순서대로, 달과 별점으로 골라 보기</p></div>
+    <div class="sec-head"><h3>전체 목록</h3><p>완독한 순서대로, 달로 골라 보기</p></div>
     <div class="filters" id="filters"></div>
     <table class="index">
       <thead><tr><th>No.</th><th>Title</th><th class="hide-s">Author</th><th class="hide-s">Genre</th><th>Finished</th><th class="hide-s">Days</th><th>Rating</th></tr></thead>
       <tbody id="indexBody"></tbody>
     </table>
+    <div class="ipager" id="indexPager"></div>
   </section>
 
   <section class="outro wrap block">
@@ -123,8 +123,7 @@
 
 <footer class="wrap foot">
   <span>2026 독서결산 — Reading achievement</span>
-  <span>Data — Notion 「2026 - 독서일지」</span>
-  <a href="../index.html">← Truth의 기록장</a>
+  <a href="../index.html">← 기록장</a>
   <a href="#top">맨 위로 ↑</a>
 </footer>
 

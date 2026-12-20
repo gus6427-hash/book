@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>짧은 글들 — Truth의 기록장</title>
+<title>짧은 글들 — 첫장</title>
 <meta name="claude:search" content="책을 읽고 남긴 서평 25편을 모은 작은 웹사이트. 잉크 반점이 흩뿌려진 흰 종이 위에 교보문고 실제 표지들이 서가처럼 놓이고 분류에는 실제 책등이 꽂혀 있으며, 상단 메뉴로 서가·분류·문장·목록을 오간다. 책을 누르면 오른쪽에서 서평 전문이 열리는 독서 노트, 서평 아카이브.">
 <meta name="theme-color" content="#faf9f6">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Josefin+Sans:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/header.css">
 <link rel="stylesheet" href="css/shelf.css">
@@ -21,12 +21,12 @@
 <body>
 
 <header class="top">
-  <a class="home" href="../index.html">← 기록장</a>
+  <a class="home" href="../index.html" aria-label="기록장으로">← 기록장</a>
   <a class="logo" href="#top">Short Notes</a>
   <nav aria-label="섹션 이동">
     <a href="#shelf" data-nav="shelf">서가</a>
     <a href="#kinds" data-nav="kinds">분류</a>
-    <a href="#lines" data-nav="lines">문장</a>
+    <a href="#lines" data-nav="lines">문장들</a>
     <a href="#list" data-nav="list">목록</a>
   </nav>
   <span class="count">NOTES [<b id="noteCount">00</b>]</span>
@@ -35,6 +35,10 @@
 <main id="top">
   <section class="intro wrap">
     <h1>짧은 글들</h1>
+    <blockquote class="quote" lang="ko">
+      <p>글을 쓴다는 것은 하나의 영예였다. 그 행위는 책임을 지우기 때문이다.</p>
+      <cite>알베르 카뮈 · 노벨문학상 수상 연설, 1957 <span>(Écrire était un honneur, parce que cet acte obligeait.)</span></cite>
+    </blockquote>
     <p class="lede">책을 덮고 난 뒤 남겨 둔 생각들. 마음에 남은 문장을 옮겨 적고, 그 옆에 몇 줄의 생각을 덧붙였습니다.</p>
   </section>
 
@@ -53,20 +57,26 @@
 
   <!-- 문장 -->
   <section id="lines" class="wrap sec">
-    <div class="sec-head"><h2>문장</h2><p>오래 남은 문장 열 개</p></div>
+    <div class="sec-head"><h2>문장들</h2><p>책마다 남은 한 문장 · 스물다섯</p></div>
     <div class="lines" id="lineList"></div>
+    <div class="lines-pager" id="linePager"></div>
   </section>
 
   <!-- 목록 -->
   <section id="list" class="wrap sec">
     <div class="sec-head"><h2>목록</h2><p>전체 글 <span id="listCount"></span>편</p></div>
-    <ol class="rows" id="rows"></ol>
+    <div class="list-wrap">
+      <aside class="donut" id="donut"></aside>
+      <div class="list-main">
+        <ol class="rows" id="rows"></ol>
+        <div class="lines-pager" id="listPager"></div>
+      </div>
+    </div>
   </section>
 </main>
 
 <footer class="wrap foot">
-  <a href="../index.html">← Truth의 기록장</a>
-  <span>블로그 서평을 맞춤법과 문장을 다듬어 옮겼습니다</span>
+  <a href="../index.html">← 기록장</a>
   <a href="#top">맨 위로 ↑</a>
 </footer>
 
@@ -78,13 +88,13 @@
     <header class="p-head">
       <div class="p-cover" id="pCover"></div>
       <div>
-        <p class="p-no" id="pNo"></p>
         <h2 id="pTitle"></h2>
         <p class="p-author" id="pAuthor"></p>
         <p class="p-meta" id="pMeta"></p>
       </div>
     </header>
     <div class="p-body" id="pBody"></div>
+    <div class="p-pager" id="pPager"><button id="pgPrev">← 이전</button><span id="pgNo"></span><button id="pgNext">다음 →</button></div>
     <nav class="p-nav"><button id="pPrev"></button><button id="pNext"></button></nav>
   </article>
 </aside>

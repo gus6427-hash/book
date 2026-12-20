@@ -13,15 +13,5 @@ S.genres.forEach(([g, c], i) => {
 
 S.authors.forEach(([a, c]) => $('#authorList').append(el('li', '', `<span>${esc(a)}</span><b>${c}권</b>`)));
 
-const rd = $('#ratingDots');
-[5, 4, 3].forEach(r => {
-  const c = S.ratings[r] || 0, row = el('div', 'rrow', `<span class="stars">${'★'.repeat(r)}</span>`);
-  const dots = el('div', 'dots');
-  for (let i = 0; i < c; i++) { const d = el('i'); d.style.transitionDelay = i * 22 + 'ms'; dots.append(d); }
-  row.append(dots, el('b', '', c));
-  rd.append(row);
-});
-rd.append(el('p', 'avg', `<strong>${S.avg}</strong>평균 별점`));
-
 $('#taste').classList.add('rv');
 })();

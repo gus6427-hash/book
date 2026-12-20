@@ -1,14 +1,16 @@
 /* 분류 — 분류마다 한 줄: 이름 · 권수 막대 · 책등 */
 .kinds{display:grid;gap:0;border-top:1px solid var(--line)}
-.kind{display:grid;grid-template-columns:160px minmax(0,1fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.kind-row{display:flex;flex-wrap:wrap;gap:0 32px;padding:22px 0;border-bottom:1px solid var(--line)}
+.kind{min-width:150px}
 .kind h3{font-size:20px;font-weight:600;letter-spacing:-.03em}
 .kind h3 small{display:block;margin-top:4px;font-family:var(--title);font-size:12px;letter-spacing:.1em;color:var(--mute);font-weight:400}
-.kind .bar{height:6px;background:var(--soft);margin-bottom:16px}
-.kind .bar i{display:block;height:100%;background:var(--c)}
+.kind .bar{height:6px;background:rgba(20,20,20,.04);margin-bottom:16px}
+.kind .bar i{display:block;height:100%;background:var(--c);opacity:.25}   /* 분류색을 옅게 — 책등과 부딪치지 않게 */
 .spines{display:flex;flex-wrap:wrap;gap:6px}
 .spines{align-items:flex-end}
 .spines button{position:relative;writing-mode:vertical-rl;height:200px;padding:12px 0;background:var(--c);color:var(--t);font-family:var(--serif);font-weight:600;font-size:12px;
   line-height:1;text-align:start;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;box-shadow:2px 4px 10px rgba(20,20,20,.16);transition:transform .3s var(--ease)}
 .spines button img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
 .spines button:hover,.spines button:focus-visible{transform:translateY(-8px);outline:none}
-@media (max-width:640px){.kind{grid-template-columns:1fr;gap:12px}.spines button{height:170px}}
+.kind h3{margin-bottom:10px}
+@media (max-width:640px){.kind-row{gap:24px 20px}.kind{flex-basis:100%!important}.spines button{height:170px}}

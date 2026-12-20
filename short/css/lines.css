@@ -7,4 +7,11 @@
 .line q{display:block;font-family:var(--serif);font-size:clamp(18px,2.2vw,22px);line-height:1.75;letter-spacing:-.01em;quotes:"“" "”"}
 .line .src{display:block;margin-top:12px;font-size:13px;color:var(--mute)}
 .line .src b{color:var(--ink);font-weight:600}
+.lines-pager{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:900px;margin-top:22px}
+.lines-pager button{padding:9px 20px;border:1px solid var(--ink);border-radius:99px;font-size:13px;font-weight:600;transition:background .2s,color .2s}
+.lines-pager button:hover:not(:disabled){background:var(--ink);color:var(--paper)}
+.lines-pager button:disabled{opacity:.25;cursor:default}
+.lines-pager .nums{display:flex;gap:6px}
+.lines-pager .nums button{padding:0;width:34px;height:34px;border-color:var(--line);font-family:var(--title);font-weight:400}
+.lines-pager .nums button[aria-current=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 @media (max-width:520px){.line{grid-template-columns:30px minmax(0,1fr);gap:0 12px}}

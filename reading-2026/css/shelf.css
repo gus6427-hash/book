@@ -1,9 +1,9 @@
 /* 섹션 1 · shelf — 3D 책장 (페이지 스크롤과 따로 움직임) */
 .carousel{position:relative}
 .stage{position:relative;height:100vh;min-height:620px;overflow:hidden;display:flex;flex-direction:column;
-  background:linear-gradient(#FAFAF7 0%,#F1F1EC 70%,#E9E9E3 100%)}
+  background:linear-gradient(rgba(250,249,246,0) 0%,rgba(236,235,230,.7) 70%,rgba(230,229,223,.9) 100%)}   /* 반점 종이가 비치도록 투명에서 시작 */
 .stage-meta{display:flex;justify-content:space-between;padding-top:76px;font-size:11px;
-  letter-spacing:.06em;text-transform:uppercase}
+  letter-spacing:.06em}   /* 월 이름은 January 처럼 첫 글자만 대문자 */
 .stage-meta span:first-child{display:flex;align-items:center;gap:8px}
 .scene{position:relative;flex:1;touch-action:pan-y;cursor:grab;user-select:none;perspective:2200px;perspective-origin:50% 40%}
 .books{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
