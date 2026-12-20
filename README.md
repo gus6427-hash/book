@@ -8,6 +8,7 @@
 | `index.html` + `assets/home.css` · `assets/home.js` · `assets/speckle.svg` | 첫 화면 — 잉크 반점 흰 종이 위 흑백 포스터풍, 소주제 버튼 |
 | `short/` | 짧은 글들 — 서평 25편의 작은 사이트 (메뉴: 서가 · 분류 · 문장 · 목록, 책을 누르면 오른쪽에 글). 글 내용은 `short/posts.js`, 섹션별 모양은 `short/css/`, 동작은 `short/js/` |
 | `reading-2026/` | 2026 독서 결산 (자세한 구성은 `reading-2026/README.md`) |
+| `taste/` | 취향 집합소 — 첫 페이지(`index.html`)와 여행 일기(`travel/`). 여행지는 `taste/travel/trips.js` 배열에 한 곳씩 추가 (장소·지역·날짜·한 줄·풍경 사진·블로그 주소). 공통 `css/base.css`·`header.css`, 허브 `css/hub.css`, 여행 `css/travel.css` · `js/travel.js` |
 
 - 소주제 버튼은 `index.html`의 `<nav class="links">` 안에 있습니다. 준비 중인 항목은 `<div class="card off">`, 열린 항목은 `<a class="card" href="폴더/index.html">`. 카드 왼쪽 책등 색은 `style="--spine:#색"`.
 - 짧은 글들의 표지·책등은 교보문고·알라딘 이미지입니다(`short/posts.js`의 cover·spine). 불러오지 못하면 분류 색 타이포 표지가 대신 보입니다.

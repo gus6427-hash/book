@@ -1,0 +1,9 @@
+/* 헤더 — 왼쪽 위 ← 버튼과 로고 (짧은 글들 · 독서 결산과 같은 모양) */
+.top{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;gap:28px;padding:14px var(--pad);
+  background:rgba(250,249,246,.9);backdrop-filter:blur(10px);font-size:13px;border-bottom:1px solid transparent;transition:border-color .3s}
+.top.scrolled{border-bottom-color:var(--line)}
+.home{font-size:12px;color:var(--mute);white-space:nowrap;padding:4px 10px;border:1px solid var(--line);border-radius:99px;transition:color .25s,border-color .25s}
+.home:hover{color:var(--ink);border-color:var(--ink)}
+.logo{font-weight:700;font-size:19px;letter-spacing:-.04em;white-space:nowrap;margin-left:-12px}
+.count{margin-left:auto;font-size:11px;letter-spacing:.04em;color:var(--mute);white-space:nowrap}
+.count b{color:var(--ink);font-weight:500}
