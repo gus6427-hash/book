@@ -1,0 +1,26 @@
+/* 상세 패널 — 책을 누르면 오른쪽에서 열림 */
+.veil{position:fixed;inset:0;background:rgba(17,17,17,.18);opacity:0;pointer-events:none;transition:opacity .5s var(--ease);z-index:40}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(880px,100%);background:var(--paper);z-index:50;
+  transform:translateX(102%);transition:transform .7s var(--ease);overflow-y:auto;border-left:1px solid var(--ink)}
+.open .panel{transform:none}
+.open .veil{opacity:1;pointer-events:auto}
+.close{position:absolute;top:18px;right:var(--pad);font-size:11px;letter-spacing:.08em}
+.close:hover{text-decoration:underline}
+
+.panel-inner{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:72px var(--pad) 48px}
+.panel-cover{aspect-ratio:.68;box-shadow:4px 14px 30px rgba(0,0,0,.18)}
+.p-no{font-size:11px;letter-spacing:.06em;color:var(--mute);text-transform:uppercase}
+.panel h2{font-size:clamp(24px,2.6vw,34px);font-weight:600;letter-spacing:-.045em;line-height:1.15;margin-top:10px;word-break:keep-all}
+.p-author{margin-top:8px;font-size:14px}
+.panel dl{margin-top:28px;border-top:1px solid var(--ink)}
+.panel dl div{display:grid;grid-template-columns:96px 1fr;border-bottom:1px solid var(--line);padding:10px 0;font-size:12px}
+.panel dt{color:var(--mute);text-transform:uppercase;letter-spacing:.05em;font-size:11px}
+.panel blockquote{font-family:var(--serif);font-size:17px;line-height:1.7;margin-top:28px;word-break:keep-all}
+.panel blockquote::before{content:"“";display:block;font-size:40px;line-height:.6;margin-bottom:6px}
+.p-nav{display:flex;justify-content:space-between;margin-top:40px;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.p-nav button:hover{text-decoration:underline}
+
+@media (max-width:860px){
+  .panel-inner{grid-template-columns:1fr}
+  .panel-cover{width:62%}
+}
