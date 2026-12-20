@@ -1,4 +1,4 @@
-/* 여행 일기 — trips.js 의 데이터를 카드로 그림 */
+/* 여행 기록 — trips.js 의 데이터를 카드로 그림 */
 {
   const list = [...(window.TRIPS || [])].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   const el = document.getElementById('trips');
