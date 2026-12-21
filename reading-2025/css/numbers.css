@@ -1,0 +1,10 @@
+/* 섹션 2 · numbers — 숫자 8칸 */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border-left:1px solid var(--line)}
+.num{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 20px 26px;min-height:190px;
+  display:flex;flex-direction:column;justify-content:space-between}
+.num .k{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.num .v{font-size:clamp(48px,6.2vw,96px);font-weight:600;letter-spacing:-.06em;line-height:.9}
+.num .v small{font-size:.32em;letter-spacing:-.02em;margin-left:4px;font-weight:500}
+.num .d{font-size:12px;word-break:keep-all}
+
+@media (max-width:860px){ .nums{grid-template-columns:repeat(2,1fr)} }

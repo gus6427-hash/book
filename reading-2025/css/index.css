@@ -1,0 +1,22 @@
+/* 섹션 6 · index — 전체 목록 */
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.filters button{font-size:11px;padding:5px 11px;border:1px solid var(--line);border-radius:99px;letter-spacing:.02em;transition:all .25s}
+.filters button.on,.filters button:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+table.index{width:100%;border-collapse:collapse;font-size:13px}
+.index th{text-align:left;font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);
+  border-bottom:1px solid var(--ink);padding:8px 10px 8px 0}
+.index td{border-bottom:1px solid var(--line);padding:11px 10px 11px 0;vertical-align:top}
+.index tbody tr{cursor:pointer;transition:background .2s}
+.index tbody tr:hover{background:#F0F0EB}
+.index td:first-child{color:var(--mute);font-variant-numeric:tabular-nums;width:48px}
+.index .t{font-weight:500;word-break:keep-all}
+.index .r{letter-spacing:.08em;font-size:11px;white-space:nowrap}
+
+.ipager{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}
+.ipager button{padding:9px 20px;border:1px solid var(--ink);border-radius:99px;font-size:13px;font-weight:600;transition:background .2s,color .2s}
+.ipager button:hover:not(:disabled){background:var(--ink);color:var(--paper)}
+.ipager button:disabled{opacity:.25;cursor:default}
+.ipager span{font-size:13px;color:var(--mute);letter-spacing:.08em}
+
+@media (max-width:860px){ .hide-s{display:none} }
